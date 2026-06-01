@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Umurava Screening API — sample bodies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "authRegister": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/auth/register",
+    "body": {
+      "name": "Recruiter One",
+      "email": "recruiter@example.com",
+      "password": "SecurePass123!",
+      "organization": "Acme Hiring"
+    }
+  },
+  "authLogin": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+      "email": "demo@umurava.local",
+      "password": "DemoPass123!"
+    }
+  },
+  "jobCreate": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/jobs",
+    "headers": { "Authorization": "Bearer {{token}}" },
+    "body": {
+      "title": "Backend Engineer",
+      "description": "APIs and data services for our platform.",
+      "requirements": "Python or Node, MongoDB, Docker, CI/CD.",
+      "skillsRequired": ["Python", "MongoDB", "Docker", "REST"],
+      "educationLevel": "Bachelor",
+      "experienceYears": 3,
+      "location": "Remote",
+      "jobType": "full-time"
+    }
+  },
+  "applicantManual": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/applicants/manual",
+    "headers": { "Authorization": "Bearer {{token}}" },
+    "body": {
+      "jobId": "{{jobId}}",
+      "fullName": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "+123456789",
+      "location": "Remote",
+      "resumeText": "Jane Doe — Software engineer with React and Node experience."
+    }
+  },
+  "screeningRun": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/screenings/run",
+    "headers": { "Authorization": "Bearer {{token}}" },
+    "body": {
+      "jobId": "{{jobId}}",
+      "applicantIds": ["{{applicantId1}}", "{{applicantId2}}"],
+      "shortlistCount": 10
+    }
+  },
+  "settingsUpdate": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/settings",
+    "headers": { "Authorization": "Bearer {{token}}" },
+    "body": {
+      "organization": "My Org",
+      "scoringWeights": {
+        "skills": 45,
+        "experience": 25,
+        "education": 15,
+        "extras": 10,
+        "soft_skills": 5
+      },
+      "preferences": {
+        "defaultShortlistSize": 20,
+        "notifyEmail": false
+      }
+    }
+  },
+  "recruiterOverride": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/screenings/{{screeningId}}/override",
+    "headers": { "Authorization": "Bearer {{token}}" },
+    "body": {
+      "applicantId": "{{applicantId}}",
+      "status": "approved"
+    }
+  },
+  "exampleGeminiScreeningOutput": {
+    "job_summary": "Backend role emphasizing APIs, MongoDB, and Docker.",
+    "shortlist_count": 10,
+    "scoring_weights": {
+      "skills": 40,
+      "experience": 30,
+      "education": 15,
+      "extras": 10,
+      "soft_skills": 5
+    },
+    "candidates": [
+      {
+        "applicantId": "65f1c0a1b2c3d4e5f6a7b8c9",
+        "rank": 1,
+        "matchScore": 88,
+        "categoryScores": {
+          "skills": 35,
+          "experience": 26,
+          "education": 12,
+          "extras": 10,
+          "soft_skills": 5
+        },
+        "strengths": ["Strong MongoDB and REST experience", "Docker in production"],
+        "gaps": ["Limited public evidence of large-scale load testing"],
+        "riskFlags": [],
+        "reasoning": "Profile aligns closely with stack; experience depth matches seniority expectations.",
+        "recommendation": "STRONG_HIRE",
+        "confidence": 0.86
+      }
+    ]
+  }
+}
